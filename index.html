@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Spur Gear Model</title>
+<style>
+body {
+  margin: 0;
+  background: #151923;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+h1 { padding: 20px; }
+canvas {
+  width: 90%;
+  max-width: 650px;
+  background: #222a38;
+  border-radius: 12px;
+}
+p { color: #b8c4d8; }
+</style>
+</head>
+<body>
+<h1>3D Spur Gear Model</h1>
+<p>Mechanical Engineering | Task 1</p>
+
+<canvas id="gear" width="650" height="500"></canvas>
+<p>Interactive 3D-style gear visualization</p>
+
+<script>
+const canvas = document.getElementById("gear");
+const ctx = canvas.getContext("2d");
+
+let angle = 0;
+
+function drawGear() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const cx = 325, cy = 250;
+  const teeth = 16;
+  const outer = 145, inner = 118;
+
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(angle);
+
+  ctx.beginPath();
+  for (let i = 0; i < teeth * 4; i++) {
+    const a = i * Math.PI * 2 / (teeth * 4);
+    const r = (i % 4 === 1 || i % 4 === 2) ? outer : inner;
+    const x = Math.cos(a) * r;
+    const y = Math.sin(a) * r;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+
+  const gradient = ctx.createLinearGradient(-100, -100, 100, 100);
+  gradient.addColorStop(0, "#e5eaf0");
+  gradient.addColorStop(1, "#65758b");
+  ctx.fillStyle = gradient;
+  ctx.fill();
+  ctx.strokeStyle = "#f4f7fb";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(0, 0, 62, 0, Math.PI * 2);
+  ctx.fillStyle = "#26364a";
+  ctx.fill();
+  ctx.strokeStyle = "#cbd5e1";
+  ctx.lineWidth = 5;
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(0, 0, 19, 0, Math.PI * 2);
+  ctx.fillStyle = "#111827";
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.restore();
+  angle += 0.008;
+  requestAnimationFrame(drawGear);
+}
+
+drawGear();
+</script>
+</body>
+</html>
